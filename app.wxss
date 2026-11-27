@@ -1,0 +1,141 @@
+/* =========================================================
+ * app.wxss - 全局样式
+ * 设计变量改为具体色值（小程序不支持 :root 变量）
+ * 单位统一 rpx（750 设计稿，1px ≈ 2rpx）
+ * 风格：柔和卡通、干净背景、克制动画
+ * ========================================================= */
+
+page {
+  /* 背景：柔和暖色 + 两处径向渐变 */
+  background-color: #fdf8f0;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fdeede 0, transparent 38%),
+    radial-gradient(circle at 88% 82%, #e6f4ec 0, transparent 40%);
+  color: #4a4038;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  line-height: 1.5;
+  font-size: 30rpx;
+}
+
+view, text, button, input, textarea {
+  box-sizing: border-box;
+}
+
+/* ---------- 通用隐藏 ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  border: none;
+  border-radius: 999rpx;
+  padding: 26rpx 60rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.btn::after { border: none; }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: #7cc6a8;
+  color: #ffffff;
+  box-shadow: 0 12rpx 28rpx rgba(124, 198, 168, 0.4);
+}
+.btn-primary[disabled] {
+  background: #d8d2c8;
+  color: #ffffff;
+  box-shadow: none;
+}
+.btn-ghost {
+  background: #ffffff;
+  color: #4a4038;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+}
+.btn-small {
+  padding: 18rpx 36rpx;
+  font-size: 28rpx;
+}
+
+/* ---------- 图标按钮 ---------- */
+.icon-btn {
+  border: none;
+  background: #ffffff;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  font-size: 36rpx;
+  line-height: 84rpx;
+  text-align: center;
+  padding: 0;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+}
+.icon-btn::after { border: none; }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn.muted { opacity: 0.45; }
+
+/* ---------- 卡片通用 ---------- */
+.card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 6rpx solid transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.card-emoji {
+  font-size: 80rpx;
+  line-height: 1;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.card-order {
+  position: absolute;
+  top: 8rpx;
+  left: 12rpx;
+  font-size: 24rpx;
+  color: #8a7f74;
+  font-weight: 600;
+}
+.card.selectable { cursor: pointer; }
+.card.selected {
+  border-color: #7cc6a8;
+  background: #f2fbf6;
+  transform: translateY(-6rpx);
+}
+.card.correct { border-color: #7cc6a8; background: #eafaf1; }
+.card.wrong { border-color: #e88b8b; background: #fdeeee; }
+.card.disabled { opacity: 0.85; }
+
+/* ---------- 等级徽章 ---------- */
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68rpx;
+  height: 68rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  background: #7cc6a8;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 30rpx;
+}
+
+/* ---------- 等级进度条 ---------- */
+.level-progress {
+  height: 16rpx;
+  background: #f6efe3;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+.level-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7cc6a8, #f6b26b);
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+}

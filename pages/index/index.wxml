@@ -1,0 +1,314 @@
+<!-- =========================================================
+     记忆寻宝小管家 - 主页面
+     全部使用数据绑定 + bindtap，无任何 DOM API
+     ========================================================= -->
+
+<!-- 顶部状态栏 -->
+<view class="topbar">
+  <view class="brand">
+    <text class="brand-emoji">🧭</text>
+    <text class="brand-name">记忆寻宝小管家</text>
+  </view>
+  <view class="topbar-right">
+    <button class="icon-btn {{speechEnabled ? '' : 'muted'}}" bindtap="onToggleSound">{{speechEnabled ? '🔊' : '🔇'}}</button>
+    <button class="icon-btn" bindtap="onOpenParent">👨‍👩‍👧</button>
+  </view>
+</view>
+
+<view class="app">
+
+  <!-- ========== 首页：角色选择 ========== -->
+  <view class="screen {{screen === 'home' ? 'active' : ''}}">
+    <view class="home-title">今天和谁一起去寻宝？</view>
+    <view class="home-sub">选一个小伙伴，它会陪你一起练习记忆小妙招～</view>
+
+    <!-- 等级与解锁进度 -->
+    <view class="home-level">
+      <view class="level-current">
+        <text class="level-badge">L{{homeLevel.cur}}</text>
+        <text class="level-name-text">当前等级：{{homeLevel.curName}}</text>
+      </view>
+      <view class="level-next" wx:if="{{homeLevel.hasNext}}">
+        <text>下一级「{{homeLevel.nextName}}」解锁进度：{{homeLevel.streak}}/{{homeLevel.unlockNeed}}</text>
+        <view class="level-progress">
+          <view class="level-progress-fill" style="width:{{homeLevel.pct}}%"></view>
+        </view>
+        <text class="level-next-desc">解锁内容：{{homeLevel.nextDesc}}</text>
+      </view>
+      <view class="level-next" wx:else>
+        <text>已经是最高等级啦，继续巩固吧！</text>
+      </view>
+    </view>
+
+    <!-- 角色列表 -->
+    <view class="avatar-list">
+      <view
+        wx:for="{{avatars}}"
+        wx:key="id"
+        class="avatar-item {{selectedAvatar === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectAvatar"
+      >
+        <text class="avatar-emoji">{{item.emoji}}</text>
+        <text class="avatar-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 首页状态 -->
+    <view class="home-status">
+      <text wx:if="{{homeStatusText}}" class="review-badge">{{homeStatusText}}</text>
+    </view>
+
+    <view class="home-actions">
+      <button class="btn btn-primary" disabled="{{startDisabled}}" bindtap="onStart">{{startBtnText}}</button>
+    </view>
+    <view class="home-tip">每天玩一轮就好啦，休息一下记得更牢哦 🌿</view>
+  </view>
+
+  <!-- ========== 游戏通用舞台 ========== -->
+  <view class="screen {{screen === 'game' ? 'active' : ''}}">
+    <view class="game-head">
+      <view class="game-head-left">
+        <text class="level-name">{{gameLevelName}}</text>
+        <text class="round-tag">{{gameRound}}</text>
+      </view>
+      <view class="game-head-right">
+        <text class="star-counter">⭐ <text class="star-num">{{starCount}}</text></text>
+      </view>
+    </view>
+
+    <!-- 策略提示条 -->
+    <view class="strategy-bar">
+      <text class="strategy-icon">💡</text>
+      <text class="strategy-text">{{strategyText}}</text>
+    </view>
+
+    <!-- 回忆寻宝：展示区 -->
+    <view class="stage" wx:if="{{stage === 'recall'}}">
+      <view class="timer {{timerShow ? '' : 'hidden'}}">
+        <view class="timer-bar"><view class="timer-fill" style="width:{{timerPct}}%"></view></view>
+        <text class="timer-text">看仔细啦…</text>
+      </view>
+      <view class="card-grid">
+        <view
+          wx:for="{{recallCards}}"
+          wx:key="key"
+          class="card {{item.cls}}"
+          data-emoji="{{item.emoji}}"
+          bindtap="onToggleCandidate"
+        >
+          <text class="card-emoji">{{item.emoji}}</text>
+          <text wx:if="{{item.order}}" class="card-order">{{item.order}}</text>
+        </view>
+      </view>
+      <view class="stage-hint">{{recallHint}}</view>
+    </view>
+
+    <!-- 分类小管家：分类区 -->
+    <view class="stage" wx:if="{{stage === 'sort'}}">
+      <view class="sort-pool">
+        <view
+          wx:for="{{sortItems}}"
+          wx:key="idx"
+          wx:if="{{!item.placed}}"
+          class="sort-item {{sortSelectedIdx === item.idx ? 'selected' : ''}} {{item.wrongFlash ? 'wrong-flash' : ''}}"
+          data-idx="{{item.idx}}"
+          bindtap="onSortSelectItem"
+        >{{item.emoji}}</view>
+      </view>
+      <view class="sort-baskets">
+        <view
+          wx:for="{{sortBaskets}}"
+          wx:key="id"
+          class="basket"
+          data-catid="{{item.id}}"
+          bindtap="onSortDropBasket"
+        >
+          <view class="basket-title">{{item.emoji}} {{item.name}}</view>
+          <view class="basket-items">
+            <view wx:for="{{item.placedItems}}" wx:for-item="p" wx:key="*this" class="sort-item placed">{{p}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="stage-hint">{{sortHint}}</view>
+    </view>
+
+    <!-- 图像联想小故事 -->
+    <view class="stage" wx:if="{{stage === 'story'}}">
+      <view class="timer {{timerShow ? '' : 'hidden'}}">
+        <view class="timer-bar"><view class="timer-fill" style="width:{{timerPct}}%"></view></view>
+        <text class="timer-text">看仔细啦…</text>
+      </view>
+      <view class="card-grid">
+        <view
+          wx:for="{{storyCards}}"
+          wx:key="key"
+          class="card {{item.cls}}"
+          data-emoji="{{item.emoji}}"
+          bindtap="onToggleCandidate"
+        >
+          <text class="card-emoji">{{item.emoji}}</text>
+        </view>
+      </view>
+      <view class="stage-hint">{{storyHint}}</view>
+      <!-- 编故事加分输入 -->
+      <view class="story-input-wrap {{storyInputShow ? '' : 'hidden'}}">
+        <text class="story-input-label">编一个小故事把它们串起来（可选，加分哦）：</text>
+        <textarea
+          class="story-input"
+          value="{{storyInput}}"
+          maxlength="60"
+          placeholder="例如：小兔子抱着苹果去上学…"
+          bindinput="onStoryInput"
+        ></textarea>
+        <button class="btn btn-ghost btn-small story-submit-btn" disabled="{{storySubmitted}}" bindtap="onSubmitStory">提交小故事 ⭐</button>
+      </view>
+    </view>
+
+    <!-- 带相似干扰项回忆 -->
+    <view class="stage" wx:if="{{stage === 'similar'}}">
+      <view class="timer {{timerShow ? '' : 'hidden'}}">
+        <view class="timer-bar"><view class="timer-fill" style="width:{{timerPct}}%"></view></view>
+        <text class="timer-text">看仔细啦…</text>
+      </view>
+      <view class="card-grid">
+        <view
+          wx:for="{{similarCards}}"
+          wx:key="key"
+          class="card {{item.cls}}"
+          data-emoji="{{item.emoji}}"
+          bindtap="onToggleCandidate"
+        >
+          <text class="card-emoji">{{item.emoji}}</text>
+        </view>
+      </view>
+      <view class="stage-hint">{{similarHint}}</view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="game-foot">
+      <button wx:if="{{btnConfirmShow}}" class="btn btn-primary" bindtap="onConfirm">我选好啦</button>
+      <button wx:if="{{btnNextShow}}" class="btn btn-primary" bindtap="onNext">{{btnNextText}}</button>
+    </view>
+  </view>
+
+  <!-- ========== 结算页面 ========== -->
+  <view class="screen {{screen === 'result' ? 'active' : ''}}">
+    <view class="result-card">
+      <view class="result-avatar">{{resultAvatar}}</view>
+      <view class="result-title">{{resultTitle}}</view>
+      <view class="result-stars">
+        <text class="big-star">⭐</text>
+        <text class="result-star-num">{{resultStarCount}}</text>
+      </view>
+      <view class="badge-list">
+        <view wx:for="{{resultBadges}}" wx:key="key" class="badge {{item.got ? '' : 'locked'}}">
+          <text class="badge-emoji">{{item.emoji}}</text>
+          <text class="badge-name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <!-- 等级进度 -->
+      <view class="result-level" wx:if="{{resultLevel.show}}">
+        <view class="result-level-row">
+          <text class="level-badge">L{{resultLevel.cur}}</text>
+          <text>当前等级：{{resultLevel.curName}}</text>
+        </view>
+        <view class="result-unlock" wx:if="{{resultLevel.justUnlocked}}">🎉 恭喜解锁新等级「{{resultLevel.justUnlockedName}}」！</view>
+        <block wx:if="{{resultLevel.hasNext}}">
+          <view class="result-level-row">下一级「{{resultLevel.nextName}}」进度：{{resultLevel.streak}}/{{resultLevel.unlockNeed}}</view>
+          <view class="level-progress">
+            <view class="level-progress-fill" style="width:{{resultLevel.pct}}%"></view>
+          </view>
+        </block>
+        <view class="result-level-row" wx:else>已经是最高等级啦，继续巩固吧！</view>
+      </view>
+
+      <view class="result-encourage">{{resultEncourage}}</view>
+      <view class="result-review">{{resultReview}}</view>
+
+      <view class="result-actions">
+        <button class="btn btn-ghost" bindtap="onBackHome">回到首页</button>
+      </view>
+    </view>
+  </view>
+
+</view>
+
+<!-- ========== 家长面板 ========== -->
+<view class="modal {{parentShow ? '' : 'hidden'}}" bindtap="onModalTap">
+  <view class="modal-box" catchtap="noop">
+    <view class="modal-head">
+      <text class="modal-title">家长面板</text>
+      <button class="icon-btn" bindtap="onCloseParent">✕</button>
+    </view>
+
+    <!-- 密码锁 -->
+    <view class="parent-lock" wx:if="{{!parentUnlocked}}">
+      <view class="lock-tip">请输入家长密码</view>
+      <input
+        class="parent-pwd"
+        type="number"
+        password="{{true}}"
+        maxlength="8"
+        placeholder="密码"
+        value="{{parentPwd}}"
+        bindinput="onParentPwdInput"
+      />
+      <button class="btn btn-primary" bindtap="onUnlockParent">进入</button>
+      <view class="pwd-err">{{parentPwdErr}}</view>
+    </view>
+
+    <!-- 面板内容 -->
+    <view class="parent-content" wx:else>
+      <view class="panel-block">
+        <view class="panel-h4">今日表现</view>
+        <view class="panel-today">
+          <block wx:if="{{panelToday.has}}">
+            <view class="stat-row"><text>回忆寻宝正确率</text><text class="stat-b">{{panelToday.recallRate}}%（{{panelToday.recallCorrect}}/{{panelToday.recallTotal}}）</text></view>
+            <view class="stat-row"><text>分类小管家全对轮次</text><text class="stat-b">{{panelToday.sortRate}}%（{{panelToday.sortCorrect}}/{{panelToday.sortTotal}}）</text></view>
+            <view class="stat-row"><text>今日获得星星</text><text class="stat-b">⭐ {{panelToday.stars}}</text></view>
+          </block>
+          <view wx:else class="stat-row"><text>今天还没有完成练习</text><text class="stat-b">—</text></view>
+        </view>
+      </view>
+
+      <view class="panel-block">
+        <view class="panel-h4">策略表现</view>
+        <view class="panel-strategy">
+          <view class="stat-row"><text>当前回忆卡片数量</text><text class="stat-b">{{panelStrategy.recallLevel}} 张</text></view>
+          <view class="stat-row"><text>顺序回忆</text><text class="stat-b">{{panelStrategy.sequenceUnlocked ? '已解锁' : '未解锁'}}</text></view>
+          <view class="stat-row"><text>回忆小达人勋章</text><text class="stat-b">{{panelStrategy.recallMaster ? '已获得' : '未获得'}}</text></view>
+          <view class="stat-row"><text>分组小能手勋章</text><text class="stat-b">{{panelStrategy.sortMaster ? '已获得' : '未获得'}}</text></view>
+          <view class="stat-row"><text>待复习宝藏</text><text class="stat-b">{{panelStrategy.pendingReviews}} 个</text></view>
+        </view>
+      </view>
+
+      <view class="panel-block">
+        <view class="panel-h4">关卡开放设置</view>
+        <view class="stage-toggle-list">
+          <view class="stage-toggle-row" wx:for="{{stageOptions}}" wx:key="id">
+            <text class="stage-toggle-name">{{item.emoji}} {{item.name}}</text>
+            <switch checked="{{item.enabled}}" data-stage="{{item.id}}" bindchange="onToggleStage" color="#7cc6a8" />
+          </view>
+        </view>
+        <view class="stage-toggle-tip">关闭的关卡不会出现在孩子的每日寻宝中（复习不受影响）</view>
+      </view>
+
+      <view class="panel-block">
+        <view class="panel-h4">迁移学习建议</view>
+
+        <view class="panel-advice">
+          <view class="advice-li"><text class="advice-b">背古诗：</text>先让孩子读一遍，然后合上书主动回忆下一句（检索练习），比反复朗读更有效。</view>
+          <view class="advice-li"><text class="advice-b">记生字：</text>把生字按偏旁或意思分组（组块），一组一组记，比零散记更牢。</view>
+          <view class="advice-li"><text class="advice-b">间隔复习：</text>今天学的内容，明天、第四天各回忆一次，每次先回忆再看答案。</view>
+          <view class="advice-li"><text class="advice-b">鼓励策略：</text>多表扬孩子「用了什么方法记住的」，而不只是「记住了没有」。</view>
+        </view>
+      </view>
+
+      <view class="panel-block panel-danger">
+        <button class="btn btn-ghost btn-small" bindtap="onResetData">清空本机游戏记录</button>
+      </view>
+    </view>
+  </view>
+</view>

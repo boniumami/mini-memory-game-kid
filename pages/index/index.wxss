@@ -1,0 +1,487 @@
+/* =========================================================
+ * index.wxss - 主页面样式（全部 rpx）
+ * 合并原 home/game/result/parent/responsive 样式
+ * ========================================================= */
+
+/* ---------- 顶部栏 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 40rpx;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-weight: 700;
+  font-size: 36rpx;
+}
+.brand-emoji { font-size: 44rpx; }
+.topbar-right { display: flex; gap: 20rpx; }
+
+/* ---------- 主容器 & 屏幕 ---------- */
+.app {
+  padding: 16rpx 40rpx 80rpx;
+}
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+ * 首页
+ * ========================================================= */
+.home-title {
+  text-align: center;
+  font-size: 52rpx;
+  font-weight: 700;
+  margin: 36rpx 0 12rpx;
+}
+.home-sub {
+  text-align: center;
+  color: #8a7f74;
+  margin: 0 0 48rpx;
+  font-size: 30rpx;
+}
+
+/* 等级与解锁进度 */
+.home-level {
+  margin: 0 auto 44rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+  padding: 32rpx 36rpx;
+}
+.level-current {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.level-name-text { font-weight: 600; font-size: 30rpx; }
+.level-next {
+  font-size: 26rpx;
+  color: #8a7f74;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.level-next-desc { font-size: 24rpx; color: #b06a1f; }
+
+/* 角色列表 */
+.avatar-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20rpx;
+  margin-bottom: 44rpx;
+}
+.avatar-item {
+  width: 184rpx;
+  padding: 28rpx 16rpx 20rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  border: 6rpx solid transparent;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+  text-align: center;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.avatar-item.selected {
+  border-color: #7cc6a8;
+  background: #f2fbf6;
+}
+.avatar-emoji { font-size: 80rpx; display: block; line-height: 1.1; }
+.avatar-name { font-size: 26rpx; color: #8a7f74; margin-top: 8rpx; display: block; }
+
+/* 首页状态 */
+.home-status {
+  text-align: center;
+  min-height: 48rpx;
+  color: #8a7f74;
+  font-size: 28rpx;
+  margin-bottom: 32rpx;
+}
+.review-badge {
+  display: inline-block;
+  background: #fde3c4;
+  color: #b06a1f;
+  padding: 8rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+}
+
+.home-actions { text-align: center; }
+.home-tip {
+  text-align: center;
+  color: #8a7f74;
+  font-size: 26rpx;
+  margin-top: 36rpx;
+}
+
+/* =========================================================
+ * 游戏界面
+ * ========================================================= */
+.game-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12rpx 0 24rpx;
+}
+.game-head-left { display: flex; align-items: center; gap: 20rpx; }
+.level-name { font-weight: 700; font-size: 36rpx; }
+.round-tag {
+  background: #f6efe3;
+  color: #8a7f74;
+  font-size: 26rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+}
+.star-counter { font-size: 32rpx; font-weight: 600; }
+.star-num { font-weight: 700; }
+
+/* 策略提示条 */
+.strategy-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: #fff8ec;
+  border: 2rpx solid #f6e3c4;
+  border-radius: 28rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 32rpx;
+  font-size: 30rpx;
+  color: #8a6a3a;
+  min-height: 48rpx;
+}
+.strategy-icon { font-size: 36rpx; }
+
+/* 舞台 */
+.stage { min-height: 520rpx; }
+.stage-hint {
+  text-align: center;
+  color: #8a7f74;
+  font-size: 28rpx;
+  margin: 32rpx 0 0;
+  min-height: 40rpx;
+}
+
+/* 计时条 */
+.timer { margin-bottom: 32rpx; }
+.timer-bar {
+  height: 20rpx;
+  background: #f6efe3;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #7cc6a8, #f6b26b);
+  border-radius: 999rpx;
+  transition: width 0.1s linear;
+}
+.timer-text {
+  display: block;
+  text-align: center;
+  font-size: 26rpx;
+  color: #8a7f74;
+  margin-top: 12rpx;
+}
+
+/* 卡片网格 */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20rpx;
+}
+.card-grid .card {
+  width: 168rpx;
+  height: 168rpx;
+}
+
+/* 分类小管家 */
+.sort-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24rpx;
+  min-height: 180rpx;
+  padding: 28rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+  margin-bottom: 40rpx;
+}
+.sort-item {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 28rpx;
+  background: #f6efe3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 68rpx;
+  border: 6rpx solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.sort-item.selected {
+  border-color: #7cc6a8;
+  background: #f2fbf6;
+  transform: translateY(-4rpx);
+}
+.sort-item.placed { background: transparent; }
+.sort-item.wrong-flash { animation: shake 0.4s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8rpx); }
+  75% { transform: translateX(8rpx); }
+}
+
+.sort-baskets {
+  display: flex;
+  gap: 20rpx;
+}
+.basket {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 20rpx rgba(120, 100, 80, 0.08);
+  padding: 24rpx;
+  min-height: 300rpx;
+  border: 6rpx dashed #ece3d6;
+}
+.basket-title {
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #8a7f74;
+  margin-bottom: 16rpx;
+}
+.basket-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12rpx;
+}
+.basket-items .sort-item {
+  width: 84rpx;
+  height: 84rpx;
+  font-size: 44rpx;
+  background: transparent;
+}
+
+/* 图像联想小故事：输入区 */
+.story-input-wrap {
+  margin: 36rpx auto 0;
+  background: #fff8ec;
+  border: 2rpx solid #f6e3c4;
+  border-radius: 28rpx;
+  padding: 28rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.story-input-label { font-size: 28rpx; color: #8a6a3a; }
+.story-input {
+  width: 100%;
+  border: 4rpx solid #ece3d6;
+  border-radius: 28rpx;
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+  color: #4a4038;
+  height: 120rpx;
+}
+.story-submit-btn { align-self: flex-end; }
+
+/* 底部操作 */
+.game-foot {
+  text-align: center;
+  margin-top: 48rpx;
+  min-height: 100rpx;
+}
+
+/* =========================================================
+ * 结算页
+ * ========================================================= */
+.result-card {
+  margin: 40rpx auto;
+  background: #ffffff;
+  border-radius: 40rpx;
+  box-shadow: 0 12rpx 36rpx rgba(120, 100, 80, 0.10);
+  padding: 64rpx 52rpx;
+  text-align: center;
+}
+.result-avatar { font-size: 128rpx; }
+.result-title { font-size: 44rpx; font-weight: 700; margin: 20rpx 0 32rpx; }
+.result-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 36rpx;
+}
+.big-star { font-size: 68rpx; }
+.result-star-num { font-size: 60rpx; font-weight: 700; color: #f6b26b; }
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 36rpx;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  background: #fff8ec;
+  border: 2rpx solid #f6e3c4;
+  border-radius: 28rpx;
+  padding: 24rpx 32rpx;
+  min-width: 192rpx;
+}
+.badge-emoji { font-size: 60rpx; }
+.badge-name { font-size: 26rpx; color: #8a6a3a; font-weight: 600; }
+.badge.locked { opacity: 0.4; }
+
+.result-encourage {
+  font-size: 30rpx;
+  color: #4a4038;
+  background: #f2fbf6;
+  border-radius: 28rpx;
+  padding: 28rpx 32rpx;
+  margin: 0 0 32rpx;
+}
+.result-review {
+  font-size: 26rpx;
+  color: #8a7f74;
+  margin-bottom: 40rpx;
+  min-height: 36rpx;
+}
+
+/* 结算页：等级进度 */
+.result-level {
+  font-size: 28rpx;
+  color: #8a7f74;
+  background: #f2fbf6;
+  border-radius: 28rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 32rpx;
+  text-align: left;
+}
+.result-level-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+.result-level-row:last-child { margin-bottom: 0; }
+.result-unlock {
+  color: #b06a1f;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.result-actions { text-align: center; }
+
+/* =========================================================
+ * 家长面板
+ * ========================================================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(60, 50, 40, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  z-index: 50;
+}
+.modal-box {
+  background: #ffffff;
+  border-radius: 40rpx;
+  box-shadow: 0 12rpx 36rpx rgba(120, 100, 80, 0.10);
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 44rpx;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+.modal-title { font-size: 38rpx; font-weight: 700; }
+
+.parent-lock { text-align: center; padding: 20rpx 0 12rpx; }
+.lock-tip { color: #8a7f74; font-size: 28rpx; margin: 0 0 24rpx; }
+.parent-pwd {
+  width: 320rpx;
+  padding: 22rpx 28rpx;
+  border: 4rpx solid #ece3d6;
+  border-radius: 28rpx;
+  font-size: 32rpx;
+  text-align: center;
+  margin: 0 auto 24rpx;
+  display: block;
+}
+.pwd-err { color: #e88b8b; font-size: 26rpx; min-height: 36rpx; margin: 20rpx 0 0; }
+
+.panel-block { margin-bottom: 40rpx; }
+.panel-h4 {
+  margin: 0 0 20rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #4a4038;
+  border-left: 8rpx solid #7cc6a8;
+  padding-left: 16rpx;
+}
+.panel-today, .panel-strategy, .panel-advice {
+  font-size: 28rpx;
+  color: #8a7f74;
+  line-height: 1.7;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 2rpx dashed #ece3d6;
+}
+.stat-b { color: #4a4038; font-weight: 600; }
+.advice-li { margin-bottom: 12rpx; }
+.advice-b { color: #4a4038; font-weight: 600; }
+.panel-danger { text-align: center; }
+
+/* ---------- 家长面板：关卡开放设置 ---------- */
+.stage-toggle-list { margin-top: 8rpx; }
+.stage-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 2rpx dashed #ece3d6;
+}
+.stage-toggle-name {
+  font-size: 30rpx;
+  color: #4a4038;
+  font-weight: 600;
+}
+.stage-toggle-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #a89c8e;
+  line-height: 1.6;
+}
+
+

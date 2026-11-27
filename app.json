@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "记忆寻宝小管家",
+    "navigationBarBackgroundColor": "#7cc6a8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fdf8f0",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
